@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/panda-syntax.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/nord.min.css" />
 
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <style>
         /* -----------------------------------------------------------------
            VARIABLES & THEMES
@@ -485,32 +486,6 @@
         /* -----------------------------------------------------------------
            STARTUP SCREEN
            ----------------------------------------------------------------- */
-        .startup-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: var(--bg-color);
-            z-index: 2000;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-        .startup-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .startup-title {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: var(--accent-main);
-            font-weight: 300;
-            letter-spacing: 2px;
-        }
 
         .mode-buttons-container {
             display: flex;
@@ -560,92 +535,25 @@
             color: var(--text-muted);
         }
 
-        /* Viewer Mode Styles */
-        .workspace.viewer-mode .editor-section .CodeMirror-cursor {
-            display: none !important;
-        }
 
-        body.viewer-mode #previewToggleBtn {
-            display: none !important;
-        }
 
-        body.viewer-mode .btn-run {
-            display: none !important;
-        }
 
-        body.viewer-mode .preview-section {
-            display: none !important;
-        }
 
-        body.viewer-mode .properties-panel {
-            display: flex !important;
-        }
 
-        body.viewer-mode .header-left .icon-btn:first-of-type,
-        body.viewer-mode .header-left .icon-btn:nth-of-type(2) {
-            display: none !important;
-        }
 
-        body.viewer-mode #downloadBtnContainer {
-            display: none !important;
-        }
 
-        body.viewer-mode #uploadFileBtn {
-            display: none !important;
-        }
 
-        body.viewer-mode .tab-plus-btn,
-        body.viewer-mode .tab-plus-container {
-            display: none !important;
-        }
 
-        body.viewer-mode .tab-close-btn,
-        body.viewer-mode .tab-rename-btn {
-            display: none !important;
-        }
 
-        body.viewer-mode .btn-run {
-            opacity: 0.5;
-            pointer-events: none;
-        }
 
-        .workspace.viewer-mode .editor-section .CodeMirror-cursor {
-            display: none !important;
-        }
 
-        body.viewer-mode #undoBtn {
-            display: none !important;
-        }
 
-        body.viewer-mode #redoBtn {
-            display: none !important;
-        }
 
-        body.viewer-mode #downloadBtnContainer {
-            display: none !important;
-        }
 
-        body.viewer-mode #uploadFileBtn {
-            display: none !important;
-        }
 
-        body.viewer-mode .tab-plus-btn,
-        body.viewer-mode .tab-plus-container {
-            display: none !important;
-        }
 
-        body.viewer-mode .tab-close-btn {
-            display: none !important;
-        }
 
-        body.viewer-mode .tab-rename-btn {
-            display: none !important;
-        }
 
-        body.viewer-mode .btn-run {
-            opacity: 0.5;
-            pointer-events: none;
-        }
 
         .upload-area {
             display: flex;
@@ -1019,7 +927,7 @@
             flex-shrink: 0;
             border: 1px solid rgba(128, 128, 128, 0.4);
         }
-        .theme-swatch span {
+        .theme-swatch span:last-child {
             flex: 1;
             min-width: 0;
             white-space: nowrap;
@@ -2190,38 +2098,65 @@
             opacity: 0.7;
         }
 
-        /* -- small tweak for viewer mode footer -- */
-        .footer-viewer-badge {
-            color: var(--accent-main);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            opacity: 0.7;
-        }
+    
+/* ===== Refresh ===== */
+:root{--accent:#4f6bff}
+body[data-theme="dark"]{--bg-color:#14161b;--header-bg:#101216;--tabs-bg:#101216;--footer-bg:#101216;--sidebar-color:#101216;--modal-bg:#1a1d24;--border-color:#262a33;--modal-border:#262a33;--highlight:#20242d;--text-color:#e8eaf0;--text-muted:#878e9d;--search-bg:#1a1d24;--search-border:#262a33}
+body[data-theme="light"]{--bg-color:#fff;--header-bg:#f6f7f9;--tabs-bg:#f6f7f9;--footer-bg:#f6f7f9;--sidebar-color:#f6f7f9;--highlight:#e9ebf1;--border-color:#e3e6ec;--text-color:#171a21;--text-muted:#656d7c}
+body[data-theme="dark"] .CodeMirror.cm-s-material-darker,body[data-theme="dark"] .cm-s-material-darker .CodeMirror-gutters{background:var(--bg-color)!important}
+body,button,input{font-family:'Manrope',system-ui,sans-serif}
+.CodeMirror,.CodeMirror pre{font-family:'JetBrains Mono',Consolas,monospace}
+.CodeMirror-lines{padding:12px 0}
+.top-header{box-shadow:none;border-bottom:1px solid var(--border-color)}
+.app-name{font-weight:800;letter-spacing:-.02em}
+.icon-btn{border-radius:8px;transition:background .15s}
+.icon-btn:hover{background:var(--highlight)}
+.search-input-group input,#replaceBox,.input-field{border-radius:9px}
+.tabs-bar{gap:6px;border-bottom:1px solid var(--border-color)}
+.tabs-bar .tab{border:1px solid transparent;border-radius:8px;height:30px;align-self:center;margin:0 2px}
+.tabs-bar .tab.active{background:var(--bg-color);border-color:var(--border-color)}
+.tabs-bar .tab::before,.tabs-bar .tab::after{display:none}
+.tabs-bar .btn-run{background:var(--accent);color:#fff;border:0;border-radius:8px;font-weight:700}
+.tabs-bar .btn-run:hover{filter:brightness(1.1);background:var(--accent)}
+.download-dropdown-menu,.newfile-dropdown-menu,.center-modal,.exp-context-menu{border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.dropdown-item{border-radius:7px}
+.app-footer{font-size:.72rem;color:var(--text-muted);border-top:1px solid var(--border-color)}
+.app-footer .footer-sep{opacity:0}
+.settings-slider,input[type=radio]{accent-color:var(--accent)}
+.toggle-switch input:checked+.toggle-slider{background:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:720px){
+.top-header{flex-wrap:wrap;height:auto!important;gap:6px;padding-top:6px;padding-bottom:6px}
+.header-left .vertical-separator,.resizer{display:none!important}
+.top-header .header-left,.top-header .header-right{position:static;flex:0 0 auto}
+.top-header .header-right{margin-left:auto}
+.top-header .header-center{order:3;position:static;transform:none;flex:1 0 100%;width:100%;max-width:none}
+.header-center .search-container{flex:1;min-width:0}
+#searchBox{min-width:0}
+.tabs-bar .tab{min-width:0;max-width:140px}
+.workspace{flex-direction:column}
+.workspace .editor-section{flex:1;min-height:0;width:100%}
+.workspace .preview-section{width:100%!important;height:42%;border-top:1px solid var(--border-color)}
+.workspace .preview-section.hidden{display:none}
+.app-footer{overflow-x:auto;white-space:nowrap}
+}
+    .eye-slash{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.off .eye-slash{display:inline}
+.eye-slash .gap{stroke:var(--header-bg);stroke-width:5}
+.theme-grid{grid-template-columns:minmax(0,1fr);gap:2px}
+.theme-swatch{gap:12px;padding:8px 10px;font-size:.82rem;text-align:left;border-color:transparent;border-radius:9px}
+.theme-swatch:hover{border-color:transparent;background:var(--highlight)}
+.theme-swatch.active{border-color:var(--accent);background:var(--highlight)}
+.theme-swatch-dot{width:18px;height:18px;flex:0 0 18px}
+.theme-swatch.active::after{content:"✓";color:var(--accent);font-weight:800}
     </style>
 </head>
 <body data-theme="dark">
 
-    <!-- Startup Screen -->
-    <div class="startup-screen no-select" id="startupScreen">
-        <h1 class="startup-title no-select">CodeMate</h1>
-        <div class="mode-buttons-container" id="modeButtonsContainer" style="display: none;">
-            <button class="mode-btn" id="editorModeBtn">
-                <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="currentColor"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-278l80-80v358q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T897-728L530-360H360Zm481-424-56-56 56 56ZM440-440h56l232-232-28-28-29-28-231 231v57Zm260-260-29-28 29 28 28 28-28-28Z"/></svg>
-                <span>Code Editor</span>
-                <small>Create, edit, and run code</small>
-            </button>
-            <button class="mode-btn" id="viewerModeBtn">
-                <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="currentColor"><path d="M607.5-372.5Q660-425 660-500t-52.5-127.5Q555-680 480-680t-127.5 52.5Q300-575 300-500t52.5 127.5Q405-320 480-320t127.5-52.5Zm-204-51Q372-455 372-500t31.5-76.5Q435-608 480-608t76.5 31.5Q588-545 588-500t-31.5 76.5Q525-392 480-392t-76.5-31.5ZM214-281.5Q94-363 40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200q-146 0-266-81.5ZM480-500Zm207.5 160.5Q782-399 832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280q113 0 207.5-59.5Z"/></svg>
-                <span>File Viewer</span>
-                <small>View and preview files (read-only)</small>
-            </button>
-        </div>
-    </div>
-
     <!-- Header -->
     <header class="top-header">
         <div class="header-left">
-            <button class="hamburger-btn" id="hamburgerBtn" data-tooltip="Menu">
+            <button class="hamburger-btn" id="hamburgerBtn" data-tooltip="Settings" aria-label="Settings">
                 <svg fill="currentColor" width="20" height="20" viewBox="0 0 36 36" version="1.1" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
                     <path class="clr-i-outline clr-i-outline-path-1" d="M18.1,11c-3.9,0-7,3.1-7,7s3.1,7,7,7c3.9,0,7-3.1,7-7S22,11,18.1,11z M18.1,23c-2.8,0-5-2.2-5-5s2.2-5,5-5c2.8,0,5,2.2,5,5S20.9,23,18.1,23z"></path>
                     <path class="clr-i-outline clr-i-outline-path-2" d="M32.8,14.7L30,13.8l-0.6-1.5l1.4-2.6c0.3-0.6,0.2-1.4-0.3-1.9l-2.4-2.4c-0.5-0.5-1.3-0.6-1.9-0.3l-2.6,1.4l-1.5-0.6l-0.9-2.8C21,2.5,20.4,2,19.7,2h-3.4c-0.7,0-1.3,0.5-1.4,1.2L14,6c-0.6,0.1-1.1,0.3-1.6,0.6L9.8,5.2C9.2,4.9,8.4,5,7.9,5.5L5.5,7.9C5,8.4,4.9,9.2,5.2,9.8l1.3,2.5c-0.2,0.5-0.4,1.1-0.6,1.6l-2.8,0.9C2.5,15,2,15.6,2,16.3v3.4c0,0.7,0.5,1.3,1.2,1.5L6,22.1l0.6,1.5l-1.4,2.6c-0.3,0.6-0.2,1.4,0.3,1.9l2.4,2.4c0.5,0.5,1.3,0.6,1.9,0.3l2.6-1.4l1.5,0.6l0.9,2.9c0.2,0.6,0.8,1.1,1.5,1.1h3.4c0.7,0,1.3-0.5,1.5-1.1l0.9-2.9l1.5-0.6l2.6,1.4c0.6,0.3,1.4,0.2,1.9-0.3l2.4-2.4c0.5-0.5,0.6-1.3,0.3-1.9l-1.4-2.6l0.6-1.5l2.9-0.9c0.6-0.2,1.1-0.8,1.1-1.5v-3.4C34,15.6,33.5,14.9,32.8,14.7z M32,19.4l-3.6,1.1L28.3,21c-0.3,0.7-0.6,1.4-0.9,2.1l-0.3,0.5l1.8,3.3l-2,2l-3.3-1.8l-0.5,0.3c-0.7,0.4-1.4,0.7-2.1,0.9l-0.5,0.1L19.4,32h-2.8l-1.1-3.6L15,28.3c-0.7-0.3-1.4-0.6-2.1-0.9l-0.5-0.3l-3.3,1.8l-2-2l1.8-3.3l-0.3-0.5c-0.4-0.7-0.7-1.4-0.9-2.1l-0.1-0.5L4,19.4v-2.8l3.4-1l0.2-0.5c0.2-0.8,0.5-1.5,0.9-2.2l0.3-0.5L7.1,9.1l2-2l3.2,1.8l0.5-0.3c0.7-0.4,1.4-0.7,2.2-0.9l0.5-0.2L16.6,4h2.8l1.1,3.5L21,7.7c0.7,0.2,1.4,0.5,2.1,0.9l0.5,0.3l3.3-1.8l2,2l-1.8,3.3l0.3,0.5c0.4,0.7,0.7,1.4,0.9,2.1l0.1,0.5l3.6,1.1V19.4z"></path>
@@ -2281,6 +2216,7 @@
             <button class="icon-btn preview-toggle-btn" id="previewToggleBtn" onclick="togglePreviewPanel()" data-tooltip="Hide Preview Panel">
                 <svg id="previewToggleIcon" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg">
                     <path d="M21.821 12.43c-.083-.119-2.062-2.944-4.793-4.875-1.416-1.003-3.202-1.555-5.028-1.555-1.825 0-3.611.552-5.03 1.555-2.731 1.931-4.708 4.756-4.791 4.875-.238.343-.238.798 0 1.141.083.119 2.06 2.944 4.791 4.875 1.419 1.002 3.205 1.554 5.03 1.554 1.826 0 3.612-.552 5.028-1.555 2.731-1.931 4.71-4.756 4.793-4.875.239-.342.239-.798 0-1.14zm-9.821 4.07c-1.934 0-3.5-1.57-3.5-3.5 0-1.934 1.566-3.5 3.5-3.5 1.93 0 3.5 1.566 3.5 3.5 0 1.93-1.57 3.5-3.5 3.5zM14 13c0 1.102-.898 2-2 2-1.105 0-2-.898-2-2 0-1.105.895-2 2-2 1.102 0 2 .895 2 2z"/>
+                    <g class="eye-slash"><path class="gap" d="M4 3l16 18"/><path d="M4 3l16 18"/></g>
                 </svg>
             </button>
 
@@ -2317,7 +2253,7 @@
         </button>
         <div class="tabs-scroll-area" id="tabBar">
             <div class="tab-plus-container action-icon-btn" id="tabPlusContainer" style="position:relative;">
-                <button class="tab-plus-btn" onclick="handleTabPlusClick(event)" data-tooltip="New Tab">
+                <button class="tab-plus-btn" onclick="handleTabPlusClick(event)" data-tooltip="New file" aria-label="New file">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 </button>
                 <div class="newfile-dropdown-menu" id="newFileMenu">
@@ -2542,41 +2478,8 @@
                 </div>
             </div>
 
-            <div class="properties-panel" id="propertiesPanel" style="display: none;">
-                <div class="properties-header">
-                    <h3>File Properties</h3>
-                </div>
-                <div class="properties-content">
-                    <div class="file-icon" id="fileIcon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <line x1="10" y1="9" x2="8" y2="9"/>
-                        </svg>
-                    </div>
-                    <div class="property-group">
-                        <div class="property-label">File Name</div>
-                        <div class="property-value" id="propFileName">—</div>
-                    </div>
-                    <div class="property-group">
-                        <div class="property-label">File Size</div>
-                        <div class="property-value" id="propFileSize">—</div>
-                    </div>
-                    <div class="property-group">
-                        <div class="property-label">File Type</div>
-                        <div class="property-value" id="propFileType">—</div>
-                    </div>
-                    <div class="property-group">
-                        <div class="property-label">Last Modified</div>
-                        <div class="property-value" id="propLastModified">—</div>
-                    </div>
-                </div>
             </div>
-        </div>
     </div>
-
     <!-- Footer Info Bar -->
     <footer class="app-footer">
         <div class="footer-item" id="footerLineCol">Ln 1</div>
@@ -2639,6 +2542,9 @@
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js">
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/markdown/markdown.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js">
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js">
@@ -2658,10 +2564,8 @@
         // UNSAVED WORK GUARD
         // -----------------------------------------------------------
         function hasUnsavedWork() {
-            if (files.length > 0) return true;
-            if (typeof explorerNodes !== 'undefined' && explorerNodes.length > 0) return true;
-            if (editor && editor.getValue && editor.getValue().trim() !== '') return true;
-            return false;
+            if (files.some(f => !f.isAsset && f.doc.getValue().trim() !== '')) return true;
+            return explorerNodes.some(n => n.fileKind === 'asset' || (n.doc && n.doc.getValue().trim() !== ''));
         }
 
         window.addEventListener('beforeunload', (e) => {
@@ -2702,56 +2606,10 @@
             initIndentGuideSettings();
             initTooltips();
 
-            setTimeout(() => {
-                const startupScreen = document.getElementById('startupScreen');
-                const modeButtons = document.getElementById('modeButtonsContainer');
-                modeButtons.style.display = 'flex';
-            }, 2500);
-
-            document.getElementById('editorModeBtn').addEventListener('click', () => {
-                startEditorMode();
-            });
-
-            document.getElementById('viewerModeBtn').addEventListener('click', () => {
-                startViewerMode();
-            });
+            startEditorMode();
         });
 
-        let currentMode = null;
-
         function startEditorMode() {
-            currentMode = 'editor';
-            const startupScreen = document.getElementById('startupScreen');
-            startupScreen.style.opacity = '0';
-            startupScreen.style.visibility = 'hidden';
-            startupScreen.style.pointerEvents = 'none';
-            document.body.classList.remove('viewer-mode');
-            const workspace = document.getElementById('workspace');
-            if (workspace) workspace.classList.remove('viewer-mode');
-
-            const editorSection = document.getElementById('editorSection');
-            const previewSection = document.getElementById('previewSection');
-            const resizer = document.getElementById('resizer');
-            const workspaceContainer = document.getElementById('workspace');
-
-            if (editorSection && previewSection && resizer && workspaceContainer.getAttribute('data-swapped')) {
-                workspaceContainer.removeAttribute('data-swapped');
-                const children = Array.from(workspaceContainer.children);
-                const currentEditorIndex = children.indexOf(editorSection);
-                const currentPreviewIndex = children.indexOf(previewSection);
-                const resizerIndex = children.indexOf(resizer);
-
-                if (currentEditorIndex > currentPreviewIndex) {
-                    workspaceContainer.insertBefore(editorSection, previewSection);
-                    workspaceContainer.insertBefore(resizer, previewSection);
-                }
-            }
-
-            const existingBadge = document.querySelector('.viewer-badge');
-            if (existingBadge) existingBadge.remove();
-            updateViewerFooterIndicator(false);
-            editor.setOption('readOnly', false);
-
             // Clear explorer nodes and files
             explorerNodes = [];
             files = [];
@@ -2773,525 +2631,6 @@
                 if (editor) editor.refresh();
             }, 100);
         }
-
-        function startViewerMode() {
-            currentMode = 'viewer';
-            const startupScreen = document.getElementById('startupScreen');
-            startupScreen.style.opacity = '0';
-            startupScreen.style.visibility = 'hidden';
-            startupScreen.style.pointerEvents = 'none';
-            document.body.classList.add('viewer-mode');
-            const workspace = document.getElementById('workspace');
-            if (workspace) workspace.classList.add('viewer-mode');
-
-            const editorSection = document.getElementById('editorSection');
-            const previewSection = document.getElementById('previewSection');
-            const resizer = document.getElementById('resizer');
-            const workspaceContainer = document.getElementById('workspace');
-
-            if (editorSection && previewSection && resizer && !workspaceContainer.getAttribute('data-swapped')) {
-                workspaceContainer.setAttribute('data-swapped', 'true');
-                const children = Array.from(workspaceContainer.children);
-                const editorIndex = children.indexOf(editorSection);
-                const previewIndex = children.indexOf(previewSection);
-                const resizerIndex = children.indexOf(resizer);
-
-                if (editorIndex < previewIndex) {
-                    workspaceContainer.insertBefore(previewSection, editorSection);
-                    workspaceContainer.insertBefore(resizer, editorSection);
-                }
-            }
-
-            const existingBadge = document.querySelector('.viewer-badge');
-            if (existingBadge) existingBadge.remove();
-            updateViewerFooterIndicator(true);
-
-            files = [];
-            currentFileIndex = -1;
-            editor.setOption('readOnly', true);
-            editor.setValue('// Click or drag a file here to view\n// This is read-only mode\n\n// You can view code and see preview\n// But you cannot edit the content');
-
-            updateTabs();
-            showUploadInterface();
-
-            setTimeout(() => {
-                if (editor) editor.refresh();
-            }, 100);
-        }
-
-        function updateViewerFooterIndicator(show) {
-            const footerLineCol = document.getElementById('footerLineCol');
-            const chEl = document.getElementById('footerCharCount');
-
-            if (show) {
-                if (!footerLineCol.getAttribute('data-original')) {
-                    footerLineCol.setAttribute('data-original', footerLineCol.innerHTML);
-                }
-                footerLineCol.innerHTML = '🔒 Viewer Mode (Read-Only)';
-                footerLineCol.style.opacity = '0.6';
-                footerLineCol.style.fontStyle = 'italic';
-                if (chEl) chEl.textContent = '0 chars';
-            } else {
-                const original = footerLineCol.getAttribute('data-original');
-                if (original) {
-                    footerLineCol.innerHTML = original;
-                } else {
-                    footerLineCol.innerHTML = 'Ln 1';
-                }
-                footerLineCol.style.opacity = '1';
-                footerLineCol.style.fontStyle = 'normal';
-            }
-        }
-
-        function showUploadInterface() {
-            const editorContainer = document.getElementById('editor');
-            const emptyState = document.getElementById('emptyState');
-
-            if (emptyState) {
-                emptyState.innerHTML = `
-              <div class="upload-area" id="uploadArea">
-                <svg fill="currentColor" viewBox="0 0 24 24" width="64" height="64">
-                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
-                </svg>
-                <p>Upload a file to view</p>
-                <p class="upload-hint">Click or drag & drop files here</p>
-                <p class="upload-hint" style="margin-top: 8px;">Supported: .html, .htm, .js, .css, .txt, .md</p>
-              </div>
-            `;
-                emptyState.style.display = 'flex';
-
-                const uploadArea = document.getElementById('uploadArea');
-                if (uploadArea) {
-                    uploadArea.addEventListener('click', () => openFileForViewer());
-                    uploadArea.addEventListener('dragover', (e) => {
-                        e.preventDefault();
-                        uploadArea.style.borderColor = 'var(--accent-main)';
-                    });
-                    uploadArea.addEventListener('dragleave', (e) => {
-                        e.preventDefault();
-                        uploadArea.style.borderColor = 'var(--border-color)';
-                    });
-                    uploadArea.addEventListener('drop', (e) => {
-                        e.preventDefault();
-                        uploadArea.style.borderColor = 'var(--border-color)';
-                        const file = e.dataTransfer.files[0];
-                        if (file) loadFileIntoViewer(file);
-                    });
-                }
-            }
-
-            const propFileName = document.getElementById('propFileName');
-            const propFileSize = document.getElementById('propFileSize');
-            const propFileType = document.getElementById('propFileType');
-            const propLastModified = document.getElementById('propLastModified');
-            const fileIcon = document.getElementById('fileIcon');
-            const propertiesHeader = document.querySelector('.properties-header');
-
-            if (fileIcon) fileIcon.style.display = 'none';
-            if (propFileName) {
-                const fileNameGroup = propFileName.closest('.property-group');
-                if (fileNameGroup) fileNameGroup.style.display = 'none';
-            }
-            if (propFileSize) {
-                const fileSizeGroup = propFileSize.closest('.property-group');
-                if (fileSizeGroup) fileSizeGroup.style.display = 'none';
-            }
-            if (propLastModified) {
-                const lastModifiedGroup = propLastModified.closest('.property-group');
-                if (lastModifiedGroup) lastModifiedGroup.style.display = 'none';
-            }
-            if (propFileType) {
-                const fileTypeGroup = propFileType.closest('.property-group');
-                if (fileTypeGroup) fileTypeGroup.style.display = 'block';
-                propFileType.innerHTML = `
-              <div>
-                <div style="margin-bottom: 16px; font-size: 0.8rem; opacity: 0.7;">Supported file types for viewing:</div>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <polygon points="5.902 27.201 3.655 2 28.345 2 26.095 27.197 15.985 30 5.902 27.201" style="fill:#e44f26"/>
-                      <polygon points="16 27.858 24.17 25.593 26.092 4.061 16 4.061 16 27.858" style="fill:#f1662a"/>
-                      <polygon points="16 13.407 11.91 13.407 11.628 10.242 16 10.242 16 7.151 15.989 7.151 8.25 7.151 8.324 7.981 9.083 16.498 16 16.498 16 13.407" style="fill:#ebebeb"/>
-                      <polygon points="16 21.434 15.986 21.438 12.544 20.509 12.324 18.044 10.651 18.044 9.221 18.044 9.654 22.896 15.986 24.654 16 24.65 16 21.434" style="fill:#ebebeb"/>
-                      <polygon points="15.989 13.407 15.989 16.498 19.795 16.498 19.437 20.507 15.989 21.437 15.989 24.653 22.326 22.896 22.372 22.374 23.098 14.237 23.174 13.407 22.341 13.407 15.989 13.407" style="fill:#fff"/>
-                      <polygon points="15.989 7.151 15.989 9.071 15.989 10.235 15.989 10.242 23.445 10.242 23.445 10.242 23.455 10.242 23.517 9.548 23.658 7.981 23.732 7.151 15.989 7.151" style="fill:#fff"/>
-                    </svg>
-                    <span style="font-weight: 500;">.html / .htm</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">HTML Document</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <polygon points="5.902 27.201 3.656 2 28.344 2 26.095 27.197 15.985 30 5.902 27.201" style="fill:#1572b6"/>
-                      <polygon points="16 27.858 24.17 25.593 26.092 4.061 16 4.061 16 27.858" style="fill:#33a9dc"/>
-                      <polygon points="16 13.191 20.09 13.191 20.372 10.026 16 10.026 16 6.935 16.011 6.935 23.75 6.935 23.676 7.764 22.917 16.282 16 16.282 16 13.191" style="fill:#fff"/>
-                      <polygon points="16.019 21.218 16.005 21.222 12.563 20.292 12.343 17.827 10.67 17.827 9.24 17.827 9.673 22.68 16.004 24.438 16.019 24.434 16.019 21.218" style="fill:#ebebeb"/>
-                      <polygon points="19.827 16.151 19.455 20.29 16.008 21.22 16.008 24.436 22.344 22.68 22.391 22.158 22.928 16.151 19.827 16.151" style="fill:#fff"/>
-                      <polygon points="16.011 6.935 16.011 8.855 16.011 10.018 16.011 10.026 8.555 10.026 8.555 10.026 8.545 10.026 8.483 9.331 8.342 7.764 8.268 6.935 16.011 6.935" style="fill:#ebebeb"/>
-                      <polygon points="16 13.191 16 15.111 16 16.274 16 16.282 12.611 16.282 12.611 16.282 12.601 16.282 12.539 15.587 12.399 14.02 12.325 13.191 16 13.191" style="fill:#ebebeb"/>
-                    </svg>
-                    <span style="font-weight: 500;">.css</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">Stylesheet</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
-                      <rect width="512" height="512" rx="15%" fill="#f7df1e"/>
-                      <path d="M324 370c10 17 24 29 47 29c20 0 33-10 33 -24c0-16 -13 -22 -35 -32l-12-5c-35-15 -58-33 -58-72c0-36 27-64 70-64c31 0 53 11 68 39l-37 24c-8-15 -17-21 -31-21c-14 0-23 9-23 21c0 14 9 20 30 29l12 5c41 18 64 35 64 76c0 43-34 67-80 67c-45 0-74 -21-88 -49zm-170 4c8 13 14 25 31 25c16 0 26-6 26 -30V203h48v164c0 50-29 72-72 72c-39 0-61-20-72-44z"/>
-                    </svg>
-                    <span style="font-weight: 500;">.js</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">JavaScript</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M2.36,6.666,15.485,2V30L4.4,23.874Z" style="fill:#93000e"/>
-                      <path d="M15.485,2,28.9,6.593,26.714,23.8,15.485,30Z" style="fill:#4a0007"/>
-                      <path d="M15.485,5.134l8.531,18.229H21.1l-1.823-4.156H15.485V16.728h2.771L15.485,11,13.152,16.73h2.333v2.479H12.014l-1.633,4.155H7.246Z" style="fill:#fff"/>
-                      <path d="M27.039,19.647a2.814,2.814,0,0,1,1.414.815,3.723,3.723,0,0,1,.542.725c.007.029-.976.689-1.572,1.059-.022.014-.108-.079-.2-.222a1.281,1.281,0,0,0-1.062-.639c-.685-.047-1.127.312-1.123.912a.829.829,0,0,0,.1.423c.151.312.431.5,1.31.879,1.618.7,2.311,1.156,2.742,1.809a3.281,3.281,0,0,1,.262,2.756,3.031,3.031,0,0,1-2.5,1.791,6.931,6.931,0,0,1-1.723-.018,4.154,4.154,0,0,1-2.3-1.2,3.994,3.994,0,0,1-.589-.872,1.689,1.689,0,0,1,.208-.133c.1-.057.481-.276.84-.484l.65-.377.136.2a3.035,3.035,0,0,0,.858.822,2.1,2.1,0,0,0,2.2-.111.983.983,0,0,0,.126-1.252c-.176-.251-.535-.463-1.554-.9a5.6,5.6,0,0,1-2.128-1.31,2.981,2.981,0,0,1-.621-1.13,4.527,4.527,0,0,1-.039-1.443A2.756,2.756,0,0,1,25.324,19.6,5.727,5.727,0,0,1,27.039,19.647Z" style="fill:#007acc"/>
-                      <path d="M21.731,20.591l.007.926H18.8v8.362H16.714V21.517H13.772v-.908a8.9,8.9,0,0,1,.025-.933c.011-.014,1.8-.022,3.973-.018l3.951.011Z" style="fill:#007acc"/>
-                    </svg>
-                    <span style="font-weight: 500;">.ts</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">TypeScript</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.976,22.842c6.195,8.445,12.257-2.357,12.248-8.853C28.214,6.31,20.43,2.017,15.971,2.017A14.116,14.116,0,0,0,2,16.024C2,25.018,9.812,30,15.971,30c-1.394-.2-6.039-1.2-6.1-11.894-.042-7.236,2.36-10.126,6.091-8.855a7.106,7.106,0,0,1,4.115,6.816A7.132,7.132,0,0,1,15.976,22.842Z" style="fill:#f9f9f9"/>
-                      <path d="M15.969,9.245c-4.093-1.411-9.108,1.963-9.108,8.72C6.862,29,15.038,30,16.029,30A14.116,14.116,0,0,0,30,15.994C30,7,22.188,2.017,16.029,2.017c1.706-.236,9.195,1.846,9.195,12.081,0,6.675-5.592,10.308-9.229,8.756a7.106,7.106,0,0,1-4.115-6.816A7.17,7.17,0,0,1,15.969,9.245Z" style="fill:#fff"/>
-                    </svg>
-                    <span style="font-weight: 500;">.json</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">JSON Data</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#E9E9E0;" d="M36.985,0H7.963C7.155,0,6.5,0.655,6.5,1.926V55c0,0.345,0.655,1,1.463,1h40.074 c0.808,0,1.463-0.655,1.463-1V12.978c0-0.696-0.093-0.92-0.257-1.085L37.607,0.257C37.442,0.093,37.218,0,36.985,0z"/>
-                      <polygon style="fill:#D9D7CA;" points="37.5,0.151 37.5,12 49.349,12"/>
-                      <path style="fill:#F29C1F;" d="M48.037,56H7.963C7.155,56,6.5,55.345,6.5,54.537V39h43v15.537C49.5,55.345,48.845,56,48.037,56z"/>
-                    </svg>
-                    <span style="font-weight: 500;">.xml</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">XML Document</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.885,2.1c-7.1,0-6.651,3.07-6.651,3.07V8.36h6.752v1H6.545S2,8.8,2,16.005s4.013,6.912,4.013,6.912H8.33V19.556s-.13-4.013,3.9-4.013h6.762s3.772.06,3.772-3.652V5.8s.572-3.712-6.842-3.712h0ZM12.153,4.237a1.214,1.214,0,1,1-1.183,1.244v-.02a1.214,1.214,0,0,1,1.214-1.214h0Z" style="fill:#387eb8"/>
-                      <path d="M16.085,29.91c7.1,0,6.651-3.08,6.651-3.08V23.65H15.985v-1h9.47S30,23.158,30,15.995s-4.013-6.912-4.013-6.912H23.64V12.4s.13,4.013-3.9,4.013H12.975S9.2,16.356,9.2,20.068V26.2s-.572,3.712,6.842,3.712h.04Zm3.732-2.147A1.214,1.214,0,1,1,21,26.519v.03a1.214,1.214,0,0,1-1.214,1.214h.03Z" style="fill:#ffc331"/>
-                    </svg>
-                    <span style="font-weight: 500;">.py</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">Python</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#DB380E;" d="M253.464,94.869c-23.658,16.639-50.471,35.498-64.838,66.699 c-24.954,54.435,51.062,113.812,54.311,116.313c0.755,0.581,1.659,0.871,2.56,0.871c0.957,0,1.915-0.327,2.693-0.979 c1.509-1.262,1.937-3.406,1.031-5.152c-0.275-0.53-27.561-53.53-26.547-91.552c0.359-13.243,18.892-28.266,38.512-44.171 c17.97-14.568,38.34-31.079,50.258-50.394c26.164-42.516-2.916-84.322-3.213-84.74c-1.155-1.622-3.287-2.209-5.11-1.41 c-1.821,0.804-2.83,2.773-2.414,4.72c0.059,0.277,5.714,27.923-10.022,56.406C284.203,73.25,269.959,83.268,253.464,94.869z"/>
-                      <path style="fill:#DB380E;" d="M353.137,113.617c1.669-1.257,2.159-3.55,1.15-5.38c-1.011-1.83-3.211-2.637-5.165-1.895 c-4.019,1.528-98.416,37.915-98.416,81.88c0,30.307,12.946,46.317,22.399,58.009c3.708,4.586,6.909,8.546,7.964,11.927 c2.97,9.743-4.066,27.353-7.025,33.317c-0.853,1.714-0.435,3.792,1.016,5.044c0.784,0.677,1.763,1.021,2.743,1.021 c0.834,0,1.672-0.248,2.396-0.752c1.623-1.128,39.667-28.026,32.844-60.433c-2.542-12.318-8.595-21.318-13.936-29.26 c-8.274-12.305-14.25-21.193-5.184-37.609C304.545,150.338,352.65,113.981,353.137,113.617z"/>
-                    </svg>
-                    <span style="font-weight: 500;">.java</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">Java</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M27.6947 22.9999C27.883 22.6617 28 22.2807 28 21.9385V10.0613C28 9.71913 27.8831 9.33818 27.6947 9L16 16L27.6947 22.9999Z" fill="#00599C"/>
-                      <path d="M17.0395 29.7433L26.9611 23.8047C27.2469 23.6336 27.5067 23.3382 27.695 23L16.0003 16L4.30566 23C4.49398 23.3382 4.75382 23.6337 5.03955 23.8047L14.9611 29.7433C15.5326 30.0855 16.468 30.0855 17.0395 29.7433Z" fill="#004482"/>
-                      <path d="M27.6947 8.99996C27.5064 8.6617 27.2465 8.36629 26.9608 8.19521L17.0392 2.25662C16.4677 1.91446 15.5323 1.91446 14.9608 2.25662L5.03922 8.19521C4.46761 8.53729 4 9.37709 4 10.0613V21.9386C4 22.2807 4.11694 22.6618 4.30533 23L16 16L27.6947 8.99996Z" fill="#659AD2"/>
-                      <path d="M16.0385 24C11.6061 24 8 20.4112 8 16C8 11.5888 11.6061 8 16.0385 8C18.8458 8 21.4674 9.47569 22.919 11.8618L19.4765 13.9265C18.7492 12.736 17.4399 12 16.0385 12C13.8222 12 12.0193 13.7944 12.0193 16C12.0193 18.2056 13.8222 20 16.0385 20C17.4362 20 18.7421 19.2681 19.4707 18.0832L22.9205 20.1359C21.4692 22.5234 18.8467 24 16.0385 24Z" fill="white"/>
-                      <path d="M23 15.4948H21.9999V14.5H21.0001V15.4948H20V16.4895H21.0001V17.4844H21.9999V16.4895H23V15.4948Z" fill="white"/>
-                      <path d="M27 15.5H25.9999V14.5H25.0001V15.5H24V16.4999H25.0001V17.5H25.9999V16.4999H27V15.5Z" fill="white"/>
-                    </svg>
-                    <span style="font-weight: 500;">.cpp / .c</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">C/C++</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#E2E5E7;" d="M128,0c-17.6,0-32,14.4-32,32v448c0,17.6,14.4,32,32,32h320c17.6,0,32-14.4,32-32V128L352,0H128z"/>
-                      <path style="fill:#B0B7BD;" d="M384,128h96L352,0v96C352,113.6,366.4,128,384,128z"/>
-                      <polygon style="fill:#CAD1D8;" points="480,224 384,128 480,128 "/>
-                      <rect x="96" y="256" style="fill:#576D7E;" width="320" height="160"/>
-                    </svg>
-                    <span style="font-weight: 500;">.txt</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">Plain Text</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="2.5" y="7.955" width="27" height="16.091" style="fill:none;stroke:#755838"/>
-                      <polygon points="5.909 20.636 5.909 11.364 8.636 11.364 11.364 14.773 14.091 11.364 16.818 11.364 16.818 20.636 14.091 20.636 14.091 15.318 11.364 18.727 8.636 15.318 8.636 20.636 5.909 20.636" style="fill:#755838"/>
-                      <polygon points="22.955 20.636 18.864 16.136 21.591 16.136 21.591 11.364 24.318 11.364 24.318 16.136 27.045 16.136 22.955 20.636" style="fill:#755838"/>
-                    </svg>
-                    <span style="font-weight: 500;">.md</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">Markdown</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--highlight); border-radius: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#89C429;" d="M511.344,274.266C511.77,268.231,512,262.143,512,256C512,114.615,397.385,0,256,0S0,114.615,0,256 c0,117.769,79.53,216.949,187.809,246.801L511.344,274.266z"/>
-                      <path style="fill:#709E21;" d="M511.344,274.266L314.991,77.913L119.096,434.087l68.714,68.714 C209.522,508.787,232.385,512,256,512C391.243,512,501.976,407.125,511.344,274.266z"/>
-                      <polygon points="278.328,333.913 255.711,77.913 119.096,77.913 119.096,311.652" style="fill:#FFFFFF;"/>
-                      <polygon points="392.904,311.652 392.904,155.826 337.252,133.565 314.991,77.913 255.711,77.913 256.067,333.913" style="fill:#E8E6E6;"/>
-                      <polygon points="314.991,155.826 314.991,77.913 392.904,155.826" style="fill:#FFFFFF;"/>
-                      <rect x="119.096" y="311.652" style="fill:#B3DA73;" width="273.809" height="122.435"/>
-                    </svg>
-                    <span style="font-weight: 500;">.csv</span>
-                    <span style="margin-left: auto; font-size: 0.7rem; opacity: 0.6;">CSV Data</span>
-                  </div>
-                </div>
-                <div style="margin-top: 20px; font-size: 0.7rem; opacity: 0.5; text-align: center;">
-                  Upload a file above to view its properties
-                </div>
-              </div>
-            `;
-            }
-
-            if (propertiesHeader) {
-                const headerTitle = propertiesHeader.querySelector('h3');
-                if (headerTitle) headerTitle.textContent = 'No File Loaded';
-            }
-
-            const fileInput = document.getElementById('fileInput');
-            fileInput.onchange = (e) => {
-                const file = e.target.files[0];
-                if (file) loadFileIntoViewer(file);
-                fileInput.value = '';
-            };
-        }
-
-        function openFileForViewer() {
-            document.getElementById('fileInput').click();
-        }
-
-        function loadFileIntoViewer(file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const content = e.target.result;
-                const doc = CodeMirror.Doc(content, getModeFromExtension(file.name));
-
-                files = [{ name: file.name, doc: doc }];
-                currentFileIndex = 0;
-
-                editor.setOption('readOnly', true);
-                editor.swapDoc(doc);
-
-                updateTabs();
-
-                const emptyState = document.getElementById('emptyState');
-                if (emptyState) emptyState.style.display = 'none';
-
-                const chEl = document.getElementById('footerCharCount');
-                if (chEl) chEl.textContent = `${content.length} chars`;
-
-                updatePropertiesPanel(file, content.length);
-
-                showNotification(`Loaded: ${file.name} (Read-Only Mode)`);
-            };
-            reader.readAsText(file);
-        }
-
-        function updatePropertiesPanel(file, charCount) {
-            const fileIcon = document.getElementById('fileIcon');
-            const propFileName = document.getElementById('propFileName');
-            const propFileSize = document.getElementById('propFileSize');
-            const propLastModified = document.getElementById('propLastModified');
-            const propertiesHeader = document.querySelector('.properties-header');
-
-            if (fileIcon) fileIcon.style.display = 'flex';
-            if (propFileName) {
-                const fileNameGroup = propFileName.closest('.property-group');
-                if (fileNameGroup) fileNameGroup.style.display = 'block';
-            }
-            if (propFileSize) {
-                const fileSizeGroup = propFileSize.closest('.property-group');
-                if (fileSizeGroup) fileSizeGroup.style.display = 'block';
-            }
-            if (propLastModified) {
-                const lastModifiedGroup = propLastModified.closest('.property-group');
-                if (lastModifiedGroup) lastModifiedGroup.style.display = 'block';
-            }
-            if (propertiesHeader) {
-                const headerTitle = propertiesHeader.querySelector('h3');
-                if (headerTitle) headerTitle.textContent = 'File Properties';
-            }
-
-            const ext = file.name.split('.').pop().toLowerCase();
-
-            if (fileIcon) {
-                let iconSvg = '';
-                switch (ext) {
-                    case 'html':
-                    case 'htm':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <polygon points="5.902 27.201 3.655 2 28.345 2 26.095 27.197 15.985 30 5.902 27.201" style="fill:#e44f26"/>
-                      <polygon points="16 27.858 24.17 25.593 26.092 4.061 16 4.061 16 27.858" style="fill:#f1662a"/>
-                      <polygon points="16 13.407 11.91 13.407 11.628 10.242 16 10.242 16 7.151 15.989 7.151 8.25 7.151 8.324 7.981 9.083 16.498 16 16.498 16 13.407" style="fill:#ebebeb"/>
-                      <polygon points="16 21.434 15.986 21.438 12.544 20.509 12.324 18.044 10.651 18.044 9.221 18.044 9.654 22.896 15.986 24.654 16 24.65 16 21.434" style="fill:#ebebeb"/>
-                      <polygon points="15.989 13.407 15.989 16.498 19.795 16.498 19.437 20.507 15.989 21.437 15.989 24.653 22.326 22.896 22.372 22.374 23.098 14.237 23.174 13.407 22.341 13.407 15.989 13.407" style="fill:#fff"/>
-                      <polygon points="15.989 7.151 15.989 9.071 15.989 10.235 15.989 10.242 23.445 10.242 23.445 10.242 23.455 10.242 23.517 9.548 23.658 7.981 23.732 7.151 15.989 7.151" style="fill:#fff"/>
-                    </svg>`;
-                        break;
-                    case 'css':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <polygon points="5.902 27.201 3.656 2 28.344 2 26.095 27.197 15.985 30 5.902 27.201" style="fill:#1572b6"/>
-                      <polygon points="16 27.858 24.17 25.593 26.092 4.061 16 4.061 16 27.858" style="fill:#33a9dc"/>
-                      <polygon points="16 13.191 20.09 13.191 20.372 10.026 16 10.026 16 6.935 16.011 6.935 23.75 6.935 23.676 7.764 22.917 16.282 16 16.282 16 13.191" style="fill:#fff"/>
-                      <polygon points="16.019 21.218 16.005 21.222 12.563 20.292 12.343 17.827 10.67 17.827 9.24 17.827 9.673 22.68 16.004 24.438 16.019 24.434 16.019 21.218" style="fill:#ebebeb"/>
-                      <polygon points="19.827 16.151 19.455 20.29 16.008 21.22 16.008 24.436 22.344 22.68 22.391 22.158 22.928 16.151 19.827 16.151" style="fill:#fff"/>
-                      <polygon points="16.011 6.935 16.011 8.855 16.011 10.018 16.011 10.026 8.555 10.026 8.555 10.026 8.545 10.026 8.483 9.331 8.342 7.764 8.268 6.935 16.011 6.935" style="fill:#ebebeb"/>
-                      <polygon points="16 13.191 16 15.111 16 16.274 16 16.282 12.611 16.282 12.611 16.282 12.601 16.282 12.539 15.587 12.399 14.02 12.325 13.191 16 13.191" style="fill:#ebebeb"/>
-                    </svg>`;
-                        break;
-                    case 'js':
-                        iconSvg =
-                            `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 512 512">
-                      <rect width="512" height="512" rx="15%" fill="#f7df1e"/>
-                      <path d="M324 370c10 17 24 29 47 29c20 0 33-10 33 -24c0-16 -13 -22 -35 -32l-12-5c-35-15 -58-33 -58-72c0-36 27-64 70-64c31 0 53 11 68 39l-37 24c-8-15 -17-21 -31-21c-14 0-23 9-23 21c0 14 9 20 30 29l12 5c41 18 64 35 64 76c0 43-34 67-80 67c-45 0-74 -21-88 -49zm-170 4c8 13 14 25 31 25c16 0 26-6 26 -30V203h48v164c0 50-29 72-72 72c-39 0-61-20-72-44z"/>
-                    </svg>`;
-                        break;
-                    case 'ts':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M2.36,6.666,15.485,2V30L4.4,23.874Z" style="fill:#93000e"/>
-                      <path d="M15.485,2,28.9,6.593,26.714,23.8,15.485,30Z" style="fill:#4a0007"/>
-                      <path d="M15.485,5.134l8.531,18.229H21.1l-1.823-4.156H15.485V16.728h2.771L15.485,11,13.152,16.73h2.333v2.479H12.014l-1.633,4.155H7.246Z" style="fill:#fff"/>
-                      <path d="M27.039,19.647a2.814,2.814,0,0,1,1.414.815,3.723,3.723,0,0,1,.542.725c.007.029-.976.689-1.572,1.059-.022.014-.108-.079-.2-.222a1.281,1.281,0,0,0-1.062-.639c-.685-.047-1.127.312-1.123.912a.829.829,0,0,0,.1.423c.151.312.431.5,1.31.879,1.618.7,2.311,1.156,2.742,1.809a3.281,3.281,0,0,1,.262,2.756,3.031,3.031,0,0,1-2.5,1.791,6.931,6.931,0,0,1-1.723-.018,4.154,4.154,0,0,1-2.3-1.2,3.994,3.994,0,0,1-.589-.872,1.689,1.689,0,0,1,.208-.133c.1-.057.481-.276.84-.484l.65-.377.136.2a3.035,3.035,0,0,0,.858.822,2.1,2.1,0,0,0,2.2-.111.983.983,0,0,0,.126-1.252c-.176-.251-.535-.463-1.554-.9a5.6,5.6,0,0,1-2.128-1.31,2.981,2.981,0,0,1-.621-1.13,4.527,4.527,0,0,1-.039-1.443A2.756,2.756,0,0,1,25.324,19.6,5.727,5.727,0,0,1,27.039,19.647Z" style="fill:#007acc"/>
-                      <path d="M21.731,20.591l.007.926H18.8v8.362H16.714V21.517H13.772v-.908a8.9,8.9,0,0,1,.025-.933c.011-.014,1.8-.022,3.973-.018l3.951.011Z" style="fill:#007acc"/>
-                    </svg>`;
-                        break;
-                    case 'json':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.976,22.842c6.195,8.445,12.257-2.357,12.248-8.853C28.214,6.31,20.43,2.017,15.971,2.017A14.116,14.116,0,0,0,2,16.024C2,25.018,9.812,30,15.971,30c-1.394-.2-6.039-1.2-6.1-11.894-.042-7.236,2.36-10.126,6.091-8.855a7.106,7.106,0,0,1,4.115,6.816A7.132,7.132,0,0,1,15.976,22.842Z" style="fill:#f9f9f9"/>
-                      <path d="M15.969,9.245c-4.093-1.411-9.108,1.963-9.108,8.72C6.862,29,15.038,30,16.029,30A14.116,14.116,0,0,0,30,15.994C30,7,22.188,2.017,16.029,2.017c1.706-.236,9.195,1.846,9.195,12.081,0,6.675-5.592,10.308-9.229,8.756a7.106,7.106,0,0,1-4.115-6.816A7.17,7.17,0,0,1,15.969,9.245Z" style="fill:#fff"/>
-                    </svg>`;
-                        break;
-                    case 'xml':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#E9E9E0;" d="M36.985,0H7.963C7.155,0,6.5,0.655,6.5,1.926V55c0,0.345,0.655,1,1.463,1h40.074 c0.808,0,1.463-0.655,1.463-1V12.978c0-0.696-0.093-0.92-0.257-1.085L37.607,0.257C37.442,0.093,37.218,0,36.985,0z"/>
-                      <polygon style="fill:#D9D7CA;" points="37.5,0.151 37.5,12 49.349,12"/>
-                      <path style="fill:#F29C1F;" d="M48.037,56H7.963C7.155,56,6.5,55.345,6.5,54.537V39h43v15.537C49.5,55.345,48.845,56,48.037,56z"/>
-                    </svg>`;
-                        break;
-                    case 'py':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.885,2.1c-7.1,0-6.651,3.07-6.651,3.07V8.36h6.752v1H6.545S2,8.8,2,16.005s4.013,6.912,4.013,6.912H8.33V19.556s-.13-4.013,3.9-4.013h6.762s3.772.06,3.772-3.652V5.8s.572-3.712-6.842-3.712h0ZM12.153,4.237a1.214,1.214,0,1,1-1.183,1.244v-.02a1.214,1.214,0,0,1,1.214-1.214h0Z" style="fill:#387eb8"/>
-                      <path d="M16.085,29.91c7.1,0,6.651-3.08,6.651-3.08V23.65H15.985v-1h9.47S30,23.158,30,15.995s-4.013-6.912-4.013-6.912H23.64V12.4s.13,4.013-3.9,4.013H12.975S9.2,16.356,9.2,20.068V26.2s-.572,3.712,6.842,3.712h.04Zm3.732-2.147A1.214,1.214,0,1,1,21,26.519v.03a1.214,1.214,0,0,1-1.214,1.214h.03Z" style="fill:#ffc331"/>
-                    </svg>`;
-                        break;
-                    case 'java':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#DB380E;" d="M253.464,94.869c-23.658,16.639-50.471,35.498-64.838,66.699 c-24.954,54.435,51.062,113.812,54.311,116.313c0.755,0.581,1.659,0.871,2.56,0.871c0.957,0,1.915-0.327,2.693-0.979 c1.509-1.262,1.937-3.406,1.031-5.152c-0.275-0.53-27.561-53.53-26.547-91.552c0.359-13.243,18.892-28.266,38.512-44.171 c17.97-14.568,38.34-31.079,50.258-50.394c26.164-42.516-2.916-84.322-3.213-84.74c-1.155-1.622-3.287-2.209-5.11-1.41 c-1.821,0.804-2.83,2.773-2.414,4.72c0.059,0.277,5.714,27.923-10.022,56.406C284.203,73.25,269.959,83.268,253.464,94.869z"/>
-                      <path style="fill:#DB380E;" d="M353.137,113.617c1.669-1.257,2.159-3.55,1.15-5.38c-1.011-1.83-3.211-2.637-5.165-1.895 c-4.019,1.528-98.416,37.915-98.416,81.88c0,30.307,12.946,46.317,22.399,58.009c3.708,4.586,6.909,8.546,7.964,11.927 c2.97,9.743-4.066,27.353-7.025,33.317c-0.853,1.714-0.435,3.792,1.016,5.044c0.784,0.677,1.763,1.021,2.743,1.021 c0.834,0,1.672-0.248,2.396-0.752c1.623-1.128,39.667-28.026,32.844-60.433c-2.542-12.318-8.595-21.318-13.936-29.26 c-8.274-12.305-14.25-21.193-5.184-37.609C304.545,150.338,352.65,113.981,353.137,113.617z"/>
-                    </svg>`;
-                        break;
-                    case 'cpp':
-                    case 'c':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M27.6947 22.9999C27.883 22.6617 28 22.2807 28 21.9385V10.0613C28 9.71913 27.8831 9.33818 27.6947 9L16 16L27.6947 22.9999Z" fill="#00599C"/>
-                      <path d="M17.0395 29.7433L26.9611 23.8047C27.2469 23.6336 27.5067 23.3382 27.695 23L16.0003 16L4.30566 23C4.49398 23.3382 4.75382 23.6337 5.03955 23.8047L14.9611 29.7433C15.5326 30.0855 16.468 30.0855 17.0395 29.7433Z" fill="#004482"/>
-                      <path d="M27.6947 8.99996C27.5064 8.6617 27.2465 8.36629 26.9608 8.19521L17.0392 2.25662C16.4677 1.91446 15.5323 1.91446 14.9608 2.25662L5.03922 8.19521C4.46761 8.53729 4 9.37709 4 10.0613V21.9386C4 22.2807 4.11694 22.6618 4.30533 23L16 16L27.6947 8.99996Z" fill="#659AD2"/>
-                      <path d="M16.0385 24C11.6061 24 8 20.4112 8 16C8 11.5888 11.6061 8 16.0385 8C18.8458 8 21.4674 9.47569 22.919 11.8618L19.4765 13.9265C18.7492 12.736 17.4399 12 16.0385 12C13.8222 12 12.0193 13.7944 12.0193 16C12.0193 18.2056 13.8222 20 16.0385 20C17.4362 20 18.7421 19.2681 19.4707 18.0832L22.9205 20.1359C21.4692 22.5234 18.8467 24 16.0385 24Z" fill="white"/>
-                      <path d="M23 15.4948H21.9999V14.5H21.0001V15.4948H20V16.4895H21.0001V17.4844H21.9999V16.4895H23V15.4948Z" fill="white"/>
-                      <path d="M27 15.5H25.9999V14.5H25.0001V15.5H24V16.4999H25.0001V17.5H25.9999V16.4999H27V15.5Z" fill="white"/>
-                    </svg>`;
-                        break;
-                    case 'md':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="2.5" y="7.955" width="27" height="16.091" style="fill:none;stroke:#755838"/>
-                      <polygon points="5.909 20.636 5.909 11.364 8.636 11.364 11.364 14.773 14.091 11.364 16.818 11.364 16.818 20.636 14.091 20.636 14.091 15.318 11.364 18.727 8.636 15.318 8.636 20.636 5.909 20.636" style="fill:#755838"/>
-                      <polygon points="22.955 20.636 18.864 16.136 21.591 16.136 21.591 11.364 24.318 11.364 24.318 16.136 27.045 16.136 22.955 20.636" style="fill:#755838"/>
-                    </svg>`;
-                        break;
-                    case 'csv':
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#89C429;" d="M511.344,274.266C511.77,268.231,512,262.143,512,256C512,114.615,397.385,0,256,0S0,114.615,0,256 c0,117.769,79.53,216.949,187.809,246.801L511.344,274.266z"/>
-                      <path style="fill:#709E21;" d="M511.344,274.266L314.991,77.913L119.096,434.087l68.714,68.714 C209.522,508.787,232.385,512,256,512C391.243,512,501.976,407.125,511.344,274.266z"/>
-                      <polygon points="278.328,333.913 255.711,77.913 119.096,77.913 119.096,311.652" style="fill:#FFFFFF;"/>
-                      <polygon points="392.904,311.652 392.904,155.826 337.252,133.565 314.991,77.913 255.711,77.913 256.067,333.913" style="fill:#E8E6E6;"/>
-                      <polygon points="314.991,155.826 314.991,77.913 392.904,155.826" style="fill:#FFFFFF;"/>
-                      <rect x="119.096" y="311.652" style="fill:#B3DA73;" width="273.809" height="122.435"/>
-                    </svg>`;
-                        break;
-                    default:
-                        iconSvg =
-                            `<svg width="48" height="48" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                      <path style="fill:#E2E5E7;" d="M128,0c-17.6,0-32,14.4-32,32v448c0,17.6,14.4,32,32,32h320c17.6,0,32-14.4,32-32V128L352,0H128z"/>
-                      <path style="fill:#B0B7BD;" d="M384,128h96L352,0v96C352,113.6,366.4,128,384,128z"/>
-                      <polygon style="fill:#CAD1D8;" points="480,224 384,128 480,128 "/>
-                      <rect x="96" y="256" style="fill:#576D7E;" width="320" height="160"/>
-                    </svg>`;
-                }
-                fileIcon.innerHTML = iconSvg;
-            }
-
-            const fileName = document.getElementById('propFileName');
-            if (fileName) fileName.textContent = file.name;
-
-            const fileSize = document.getElementById('propFileSize');
-            if (fileSize) {
-                const sizeInBytes = file.size;
-                let sizeText = '';
-                if (sizeInBytes < 1024) {
-                    sizeText = `${sizeInBytes} bytes`;
-                } else if (sizeInBytes < 1024 * 1024) {
-                    sizeText = `${(sizeInBytes / 1024).toFixed(2)} KB`;
-                } else {
-                    sizeText = `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
-                }
-                fileSize.textContent = `${sizeText} (${charCount.toLocaleString()} characters)`;
-            }
-
-            const fileType = document.getElementById('propFileType');
-            if (fileType) {
-                const ext = file.name.split('.').pop().toUpperCase();
-                let typeName = '';
-                switch (ext) {
-                    case 'HTML':
-                        typeName = 'HTML Document';
-                        break;
-                    case 'HTM':
-                        typeName = 'HTML Document';
-                        break;
-                    case 'CSS':
-                        typeName = 'Cascading Style Sheet';
-                        break;
-                    case 'JS':
-                        typeName = 'JavaScript File';
-                        break;
-                    case 'TXT':
-                        typeName = 'Plain Text File';
-                        break;
-                    case 'MD':
-                        typeName = 'Markdown File';
-                        break;
-                    default:
-                        typeName = `${ext} File`;
-                }
-                fileType.textContent = `${typeName} (.${ext.toLowerCase()})`;
-            }
-
-            const lastModified = document.getElementById('propLastModified');
-            if (lastModified && file.lastModified) {
-                const date = new Date(file.lastModified);
-                lastModified.textContent = date.toLocaleString();
-            }
-        }
-
-        // Override switchFile to maintain read-only in viewer mode
-        const originalSwitchFile = switchFile;
-        switchFile = function(index) {
-            originalSwitchFile(index);
-            if (currentMode === 'viewer') {
-                editor.setOption('readOnly', true);
-            }
-        };
-
-        const originalCreateNewFile = createNewFile;
-        createNewFile = function() {
-            if (currentMode === 'viewer') {
-                showNotification('Cannot create new files in viewer mode');
-                return;
-            }
-            originalCreateNewFile();
-        };
 
         function initEditor() {
             editor = CodeMirror(document.getElementById("editor"), {
@@ -3434,10 +2773,11 @@
         // FILE MANAGEMENT
         // -----------------------------------------------------------
         function getModeFromExtension(filename) {
-            const ext = filename.split('.').pop();
-            if (ext === 'js') return 'javascript';
-            if (ext === 'css') return 'css';
-            return 'htmlmixed';
+            const ext = filename.split('.').pop().toLowerCase();
+            const modes = { js: 'javascript', ts: 'text/typescript', json: 'application/json', css: 'css',
+                xml: 'xml', svg: 'xml', py: 'python', java: 'text/x-java', c: 'text/x-csrc',
+                cpp: 'text/x-c++src', md: 'markdown', txt: null, csv: null };
+            return ext in modes ? modes[ext] : 'htmlmixed';
         }
 
         function updateTabs() {
@@ -3515,7 +2855,9 @@
 
         function createNewFile() {
             const n = files.length + 1;
-            const name = fileMode === 'split' ? `untitled${n}.html` : `untitled file ${n}`;
+            let k = n;
+            while (files.some(f => f.name === `untitled-${k}.html`)) k++;
+            const name = `untitled-${k}.html`;
             const doc = CodeMirror.Doc('', 'htmlmixed');
             const newFile = { id: fileIdCounter++, name, doc, type: null };
 
@@ -3605,15 +2947,18 @@
             updateTabs();
             renderExplorerTree();
             runCode();
+            if (searchInput.value && !file.isAsset) performSearch(searchInput.value);
         }
-
         function closeFile(index, e) {
             if (e) e.stopPropagation();
             // Remove from files array (tabs) but keep in explorerNodes if it exists there
             const file = files[index];
             // If this file has an explorerId, keep it in explorerNodes (just close the tab)
             // Otherwise remove it completely
+            if (!file.explorerId && file.doc.getValue().trim() &&
+                !confirm(`Close "${file.name}"? Its contents will be lost.`)) return;
             files.splice(index, 1);
+            if (index < currentFileIndex) currentFileIndex--;
             if (files.length === 0) {
                 currentFileIndex = -1;
                 editor.swapDoc(CodeMirror.Doc('', 'htmlmixed'));
@@ -3647,8 +2992,7 @@
                 renderExplorerTree();
             } else {
                 files.forEach((f, i) => {
-                    f.name = `untitled file ${i + 1}`;
-                    f.type = null;
+                                        f.type = null;
                 });
                 fileMode = 'normal';
                 if (currentFileIndex >= 0) {
@@ -3736,24 +3080,6 @@
             const lineCountEl = document.getElementById('footerLineCount');
             const sizeEl = document.getElementById('footerFileSize');
             const complexityEl = document.getElementById('footerComplexity');
-
-            if (currentMode === 'viewer') {
-                if (currentFileIndex >= 0 && !reset) {
-                    const content = editor.getValue();
-                    chEl.textContent = `${content.length} chars`;
-                    wordEl.textContent = `${(content.trim() ? content.trim().split(/\s+/).length : 0)} words`;
-                    lineCountEl.textContent = `${content.split('\n').length} lines`;
-                    sizeEl.textContent = formatFileSize(new Blob([content]).size);
-                    complexityEl.textContent = `Complexity: ${estimateComplexity(content)}`;
-                } else if (reset) {
-                    chEl.textContent = "0 chars";
-                    wordEl.textContent = "0 words";
-                    lineCountEl.textContent = "0 lines";
-                    sizeEl.textContent = "0 B";
-                    complexityEl.textContent = "Complexity: —";
-                }
-                return;
-            }
 
             if (reset || currentFileIndex < 0) {
                 lnEl.textContent = "Ln 1";
@@ -4689,14 +4015,37 @@
                 if (!/<head[^>]*>/i.test(htmlSrc)) htmlSrc = `<head></head>${htmlSrc}`;
                 if (!/<\/body>/i.test(htmlSrc)) htmlSrc = `${htmlSrc}</body>`;
 
-                let combined = htmlSrc.replace(/<head([^>]*)>/i, `<head$1><style>\n${cssSrc}\n</style>`);
+                let combined = htmlSrc.replace(/<head([^>]*)>/i, `<head$1><style>\n${cssSrc}\n.eye-slash{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.off .eye-slash{display:inline}
+.eye-slash .gap{stroke:var(--header-bg);stroke-width:5}
+.theme-grid{grid-template-columns:minmax(0,1fr);gap:2px}
+.theme-swatch{gap:12px;padding:8px 10px;font-size:.82rem;text-align:left;border-color:transparent;border-radius:9px}
+.theme-swatch:hover{border-color:transparent;background:var(--highlight)}
+.theme-swatch.active{border-color:var(--accent);background:var(--highlight)}
+.theme-swatch-dot{width:18px;height:18px;flex:0 0 18px}
+.theme-swatch.active::after{content:"✓";color:var(--accent);font-weight:800}
+    </style>`);
                 combined = combined.replace(/<\/body>/i, `<scr` + `ipt>\n${jsSrc}\n</scr` + `ipt></body>`);
                 combined = injectConsoleScript(combined);
 
                 document.getElementById('previewFrame').srcdoc = combined;
             } else {
                 const content = editor.getValue();
-                document.getElementById('previewFrame').srcdoc = injectConsoleScript(content);
+                const ext = files[currentFileIndex].name.split('.').pop().toLowerCase();
+                let page = content;
+                if (ext === 'css') page = `<style>${content}.eye-slash{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.off .eye-slash{display:inline}
+.eye-slash .gap{stroke:var(--header-bg);stroke-width:5}
+.theme-grid{grid-template-columns:minmax(0,1fr);gap:2px}
+.theme-swatch{gap:12px;padding:8px 10px;font-size:.82rem;text-align:left;border-color:transparent;border-radius:9px}
+.theme-swatch:hover{border-color:transparent;background:var(--highlight)}
+.theme-swatch.active{border-color:var(--accent);background:var(--highlight)}
+.theme-swatch-dot{width:18px;height:18px;flex:0 0 18px}
+.theme-swatch.active::after{content:"✓";color:var(--accent);font-weight:800}
+    </style>`;
+                else if (ext === 'js') page = `<body><scr` + `ipt>${content}</scr` + `ipt></body>`;
+                else if (['json','txt','md','csv','py','java','c','cpp','ts'].includes(ext)) page = `<pre style="white-space:pre-wrap">${escapeHtml(content)}</pre>`;
+                document.getElementById('previewFrame').srcdoc = injectConsoleScript(page);
             }
         }
 
@@ -4761,11 +4110,13 @@
         function collectDownloadableEntries() {
             const explorerFiles = explorerNodes.filter(n => n.type === 'file');
             if (explorerFiles.length > 0) {
-                return explorerFiles.map(n => ({
+                const loose = files.filter(f => !f.explorerId).map(f => ({ path: getDownloadableFilename(f), content: f.doc.getValue(), assetDataUrl: null }));
+                return loose.concat(explorerFiles.map(n => ({
                     path: explorerNodePath(n),
                     content: n.fileKind === 'asset' ? null : n.doc.getValue(),
                     assetDataUrl: n.fileKind === 'asset' ? n.assetDataUrl : null
-                }));
+            })));
+
             }
             return files.map(f => ({ path: getDownloadableFilename(f), content: f.doc.getValue(),
                 assetDataUrl: null }));
@@ -4848,16 +4199,12 @@
         }
 
         function showNotification(msg) {
-            if (msg === 'Editor mode activated' ||
-                msg === 'Viewer mode activated - Upload files to view' ||
-                msg === 'Viewer mode activated') {
-                return;
-            }
             const n = document.getElementById('notification');
             document.getElementById('notificationText').innerText = msg;
+            clearTimeout(n.hideTimer);
             n.classList.remove('hiding');
             n.style.display = 'flex';
-            setTimeout(() => {
+            n.hideTimer = setTimeout(() => {
                 n.classList.add('hiding');
                 setTimeout(() => n.style.display = 'none', 300);
             }, 2000);
@@ -4883,9 +4230,7 @@
             const file = e.target.files[0];
             if (!file) return;
 
-            if (currentMode === 'viewer') {
-                loadFileIntoViewer(file);
-            } else {
+            {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const content = e.target.result;
@@ -4947,6 +4292,7 @@
             a.href = URL.createObjectURL(blob);
             a.download = filename;
             a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
 
         // -----------------------------------------------------------
@@ -5038,6 +4384,7 @@
         function loadSettings() {
             autoRunEnabled = localStorage.getItem('codemate_autorun') === 'true';
             document.getElementById('autoRunToggle').checked = autoRunEnabled;
+            document.getElementById('runBtnText').innerText = autoRunEnabled ? 'Auto' : 'Run';
 
             const wrap = localStorage.getItem('codemate_wrap') !== 'false';
             document.getElementById('lineWrap').checked = wrap;
@@ -5061,11 +4408,6 @@
             autoRunEnabled = e.target.checked;
             localStorage.setItem('codemate_autorun', autoRunEnabled);
             document.getElementById('runBtnText').innerText = autoRunEnabled ? "Auto" : "Run";
-
-            if (currentMode === 'viewer') {
-                autoRunEnabled = false;
-                document.getElementById('autoRunToggle').checked = false;
-            }
         });
         document.getElementById('lineWrap').addEventListener('change', e => {
             editor.setOption('lineWrapping', e.target.checked);
@@ -5079,55 +4421,10 @@
         });
 
         document.getElementById('restartBtn').onclick = () => {
-            if (hasUnsavedWork() && !window.confirm('Reload CodeMate? Any unsaved work will be lost.')) {
-                return;
-            }
-            files = [];
-            currentFileIndex = -1;
-            currentMode = null;
-            document.body.classList.remove('viewer-mode');
-            const workspace = document.getElementById('workspace');
-            if (workspace) workspace.classList.remove('viewer-mode');
-
-            const viewerBadge = document.querySelector('.viewer-badge');
-            if (viewerBadge) viewerBadge.remove();
-
-            updateViewerFooterIndicator(false);
-
-            editor.setOption('readOnly', false);
-            editor.setValue('');
-
-            const startupScreen = document.getElementById('startupScreen');
-            startupScreen.style.opacity = '1';
-            startupScreen.style.visibility = 'visible';
-            startupScreen.style.pointerEvents = 'auto';
-            startupScreen.classList.remove('hidden');
-
-            const modeButtons = document.getElementById('modeButtonsContainer');
-            modeButtons.style.display = 'flex';
-
-            updateTabs();
-
-            const emptyState = document.getElementById('emptyState');
-            emptyState.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-                <div>Open or Create a file</div>
-              `;
-            emptyState.style.display = 'flex';
-            const codeMirrorElem = document.querySelector('.CodeMirror');
-            if (codeMirrorElem) codeMirrorElem.style.display = 'none';
-
-            explorerNodes = [];
-            renderExplorerTree();
-
-            setTimeout(() => {
-                if (editor) editor.refresh();
-            }, 50);
+            if (hasUnsavedWork() && !window.confirm('Start a new project? Unsaved work will be lost.')) return;
+            clearSearch();
+            startEditorMode();
         };
-
-        // -----------------------------------------------------------
-        // PREVIEW PANEL TOGGLE
-        // -----------------------------------------------------------
         let isPreviewHidden = false;
 
         function togglePreviewPanel() {
@@ -5158,8 +4455,7 @@
                 }
                 overlay.style.display = 'flex';
 
-                toggleIcon.innerHTML =
-                    `<path d="M108 60L468 420 436 452 362 378Q321 400 272 400 208 400 154 361 99 322 64 256 79 229 102 202 124 174 144 160L76 92 108 60ZM368 256Q368 216 340 188 312 160 272 160L229 117Q254 112 272 112 337 112 392 152 446 192 480 256 474 269 461 288 448 307 434 322L368 256ZM272 352Q299 352 322 338L293 309Q283 312 272 312 249 312 233 296 216 279 216 256 216 247 220 236L190 206Q176 229 176 256 176 296 204 324 232 352 272 352Z"/>`;
+                toggleIcon.classList.add('off');
                 toggleBtn.setAttribute('data-tooltip', 'Show Preview Panel');
 
                 showNotification('Preview panel hidden');
@@ -5171,8 +4467,7 @@
                     overlay.style.display = 'none';
                 }
 
-                toggleIcon.innerHTML =
-                    `<path d="M21.821 12.43c-.083-.119-2.062-2.944-4.793-4.875-1.416-1.003-3.202-1.555-5.028-1.555-1.825 0-3.611.552-5.03 1.555-2.731 1.931-4.708 4.756-4.791 4.875-.238.343-.238.798 0 1.141.083.119 2.06 2.944 4.791 4.875 1.419 1.002 3.205 1.554 5.03 1.554 1.826 0 3.612-.552 5.028-1.555 2.731-1.931 4.71-4.756 4.793-4.875.239-.342.239-.798 0-1.14zm-9.821 4.07c-1.934 0-3.5-1.57-3.5-3.5 0-1.934 1.566-3.5 3.5-3.5 1.93 0 3.5 1.566 3.5 3.5 0 1.93-1.57 3.5-3.5 3.5zM14 13c0 1.102-.898 2-2 2-1.105 0-2-.898-2-2 0-1.105.895-2 2-2 1.102 0 2 .895 2 2z"/>`;
+                toggleIcon.classList.remove('off');
                 toggleBtn.setAttribute('data-tooltip', 'Hide Preview Panel');
 
                 if (currentFileIndex >= 0) {
